@@ -549,6 +549,18 @@ pre{white-space:pre-wrap;word-break:break-word;}
 @supports(padding-bottom:env(safe-area-inset-bottom)){
   main{padding-bottom:calc(60px + env(safe-area-inset-bottom));}
 }
+/* ── FINAL SCORE CARD ── */
+.final-box{padding:16px 22px 20px;}
+.final-total{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+.final-big{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;line-height:1;}
+.final-big small{font-size:15px;color:var(--slate-light);font-weight:700;}
+.final-parts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.final-part{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
+.final-part .fp-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--slate);}
+.final-part .fp-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--navy);margin-top:3px;}
+.final-part .fp-val small{font-size:12px;color:var(--slate-light);font-weight:700;}
+.final-part .fp-sub{font-size:11px;color:var(--slate-light);margin-top:2px;}
+@media(max-width:480px){.final-box{padding:14px 14px 16px;}.final-big{font-size:30px;}.final-part .fp-val{font-size:17px;}}
 </style>
 </head>
 <body>
@@ -966,7 +978,7 @@ function out(obj) {
             <p style="font-size:11px;color:rgba(255,255,255,.35);margin-top:12px;line-height:1.6;">
               ⚠️ This updated script now supports the Facilitator tab score table (<code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">?all=1</code>) and the Daily Report save feature (<code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">doPost</code>). If you had an older version, replace it with this one and re-deploy.<br><br>
               📋 <strong style="color:rgba(255,255,255,.55);">New sheet columns required for Daily Reports:</strong> Add these 8 column headers to your Participants sheet: <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day2Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day3Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day4Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day5Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day6Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day7Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day8Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day9Report</code>. Values should be <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">submitted</code> or <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">not-submitted</code>.
-            </p>
+            <br><br>🏅 <strong style="color:rgba(255,255,255,.55);">Final score (80% exam + 20% daily reports):</strong> add the column <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">dailyReportScore</code> to the Participants tab and enter each participant's daily report score out of 20. The final score appears on the Participant tab once both the exam score and this score are entered. No Apps Script change is needed.</p>
           </div>
         </div>
       </div>
@@ -1106,6 +1118,8 @@ function out(obj) {
             <div class="daily-report-grid" id="resDailyReport">
               <!-- rendered by JS -->
             </div>
+            <div class="result-section-title">🏅 FINAL EXAMINATION SCORE (80% EXAM + 20% DAILY REPORTS)</div>
+            <div id="resFinalScore"></div>
           </div>
         </div>
       </div>
@@ -1258,7 +1272,7 @@ let adminUnlocked = false;
 //    Admin Config panel will override these on that device.
 // ══════════════════════════════════════════════════════
 const HARDCODED_CONFIG = {
-  sheetUrl:     'https://script.google.com/macros/s/AKfycbx6oCxGn08X3K9Q-B0iFigeOehXWuVmxbZZ06k6xLIvXgm3Uxu0JSIuadKMGs4T67cicQ/exec',   // ← PASTE YOUR APPS SCRIPT WEB APP URL HERE
+   sheetUrl:     'https://script.google.com/macros/s/AKfycbx6oCxGn08X3K9Q-B0iFigeOehXWuVmxbZZ06k6xLIvXgm3Uxu0JSIuadKMGs4T67cicQ/exec',   // ← PASTE YOUR APPS SCRIPT WEB APP URL HERE
   formSelfPre:  'https://docs.google.com/forms/d/e/1FAIpQLSdKllQqmwLiuimONwOyMuqYtFcPmJsbb4d0FzPat33YkXkgRg/viewform?usp=header',   // ← PASTE SELF PRE-ASSESSMENT GOOGLE FORM LINK
   formFacPre:   'https://docs.google.com/forms/d/e/1FAIpQLScupL4ELQrh6LDxAKvNL8HllFcb7DSTpVYpqGyFjmlPUkOl0w/viewform?usp=header',   // ← PASTE FACILITATOR PRE-ASSESSMENT FORM LINK
   formSelfPost: 'https://docs.google.com/forms/d/e/1FAIpQLSc2qOjVlxMTbntQBwYUBz0SCQsCrchBL_i7A0yb7uppIpT9gA/viewform?usp=header',   // ← PASTE SELF POST-ASSESSMENT FORM LINK
@@ -2050,6 +2064,7 @@ function renderResult(p) {
     </div>`;
   }).join('');
 
+  document.getElementById('resFinalScore').innerHTML = buildFinalScoreHTML(p);
   document.getElementById('resultCard').style.display = 'block';
 }
 
@@ -2219,6 +2234,70 @@ function updateFacStats(s) {
 
 const REPORT_DAYS = [2,3,4,5,6,7,8,9];
 
+// ══ FINAL SCORE = 80% exam + 20% daily reports ══
+const EXAM_WEIGHT   = 80;
+const REPORT_WEIGHT = 20;
+const FINAL_PASS    = 50; // pass mark out of 100
+
+function toNum(v) { const n = parseFloat(v); return isNaN(n) ? null : n; }
+function round1(n) { return Math.round(n * 10) / 10; }
+
+// Daily report points (0-20) — entered manually in the sheet column 'dailyReportScore'.
+// pts is null until a score has been entered.
+function dailyReportPoints(p) {
+  if (p.dailyReportScore === '' || p.dailyReportScore == null) return { pts: null };
+  const n = toNum(p.dailyReportScore);
+  if (n === null) return { pts: null };
+  return { pts: round1(Math.max(0, Math.min(REPORT_WEIGHT, n))) };
+}
+
+// Exam points (0-80). Uses examScore / examTotal; if examTotal is blank, examScore is read as a %.
+function examPoints(p) {
+  if (p.examScore === '' || p.examScore == null) return null;
+  const s = toNum(p.examScore);
+  if (s === null) return null;
+  const t = toNum(p.examTotal);
+  const pct = t ? (s / t) * 100 : s;
+  return round1(Math.max(0, Math.min(100, pct)) * EXAM_WEIGHT / 100);
+}
+
+function finalScoreOf(p) {
+  const dr = dailyReportPoints(p);
+  const ex = examPoints(p);
+  return { daily: dr, exam: ex, total: (ex === null || dr.pts === null) ? null : round1(ex + dr.pts) };
+}
+
+function buildFinalScoreHTML(p) {
+  const f = finalScoreOf(p);
+  const total = f.total;
+  const pass  = total !== null && total >= FINAL_PASS;
+  const col   = total === null ? 'var(--slate)' : total >= 80 ? '#16a34a' : total >= 60 ? '#2D7DD2' : total >= 50 ? '#d97706' : '#dc2626';
+  let waiting = '';
+  if (f.exam === null && f.daily.pts === null) waiting = 'Awaiting exam and daily report scores';
+  else if (f.exam === null)                    waiting = 'Awaiting exam score';
+  else if (f.daily.pts === null)               waiting = 'Awaiting daily report score';
+  const verdict = total === null
+    ? '<span class="status-pill pending"><span class="status-dot pending"></span>' + waiting + '</span>'
+    : (pass ? '<span class="pass-badge">✅ PASS</span>' : '<span class="fail-badge">❌ FAIL</span>');
+  return '<div class="final-box">' +
+    '<div class="final-total"><div class="final-big" style="color:' + col + '">' + (total === null ? '—' : total) +
+    '<small> / 100</small></div>' + verdict + '</div>' +
+    '<div class="final-parts">' +
+      '<div class="final-part"><div class="fp-label">📝 Exam (80%)</div><div class="fp-val">' + (f.exam === null ? '—' : f.exam) +
+      '<small> / 80</small></div><div class="fp-sub">' + (f.exam === null ? 'Not yet entered' : 'From examination score') + '</div></div>' +
+      '<div class="final-part"><div class="fp-label">📅 Daily Reports (20%)</div><div class="fp-val">' + (f.daily.pts === null ? '—' : f.daily.pts) +
+      '<small> / 20</small></div><div class="fp-sub">' + (f.daily.pts === null ? 'Not yet scored' : 'Scored by coordinator') + '</div></div>' +
+    '</div></div>';
+}
+
+function ptsBadge(val, max) {
+  if (val === null || val === undefined) return '<span class="tbl-pct none">—</span>';
+  const pct = val / max * 100;
+  const cls = pct >= 80 ? 'high' : pct >= 60 ? 'mid' : pct >= 50 ? 'low' : 'fail';
+  return '<span class="tbl-pct ' + cls + '">' + val + '/' + max + '</span>';
+}
+// ══ END FINAL SCORE ══
+
 function renderScoreTable(participants) {
   if (!participants || participants.length === 0) {
     document.getElementById('scoreTableContainer').innerHTML =
@@ -2243,6 +2322,8 @@ function renderScoreTable(participants) {
       <td>${scorePct(p.selfPostScore, null)}</td>
       <td>${scorePct(p.facPostScore,  null)}</td>
       <td>${scorePct(p.examScore,     p.examTotal)}</td>
+      <td>${ptsBadge(finalScoreOf(p).daily.pts, 20)}</td>
+      <td>${ptsBadge(finalScoreOf(p).total, 100)}</td>
       ${dayDots}
     </tr>`;
   }).join('');
@@ -2262,10 +2343,12 @@ function renderScoreTable(participants) {
             <th>🔄 Self Post</th>
             <th>✅ Fac Post</th>
             <th>🏆 Exam</th>
+            <th>📅 Daily /20</th>
+            <th>🏅 Final /100</th>
             <th colspan="${REPORT_DAYS.length}" style="text-align:center;background:rgba(30,95,168,.04);">📅 Daily Reports (D2–D9)</th>
           </tr>
           <tr style="border-bottom:2px solid var(--border);">
-            <th colspan="8"></th>
+            <th colspan="10"></th>
             ${dayHeaders}
           </tr>
         </thead>
