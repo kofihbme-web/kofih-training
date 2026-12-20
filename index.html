@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026 KOFIH LOCAL TRAINING</title>
+<title>KOFIH LOCAL TRAINING</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
@@ -603,8 +603,8 @@ pre{white-space:pre-wrap;word-break:break-word;}
     <div class="logo-area">
       <div class="logo-emblem">KLT</div>
       <div class="title-block">
-        <h1>2026 KOFIH LOCAL TRAINING</h1>
-        <span>Training Management Dashboard</span>
+        <h1>KOFIH LOCAL TRAINING</h1>
+        <span>Training Management Portal</span>
       </div>
     </div>
     <div class="header-right">
@@ -712,7 +712,7 @@ pre{white-space:pre-wrap;word-break:break-word;}
         <div class="score-table-wrap">
           <div class="score-table-header">
             <div>
-              <h3>Daily Report Submission — Day 2 to Day 7</h3>
+              <h3>Daily Report Submission — Day 2 to Day 9</h3>
               <p>Click a circle to toggle · 🟢 Submitted · 🔴 Not Submitted</p>
             </div>
             <div class="score-table-search">
@@ -894,7 +894,7 @@ function saveReports(reports) {
   headers.forEach(function(h,i){ colIdx[h]=i; });
 
   var dayKeys = ["day2Report","day3Report","day4Report","day5Report",
-                 "day6Report","day7Report"];
+                 "day6Report","day7Report","day8Report","day9Report"];
 
   // Collect all writes first, then execute — faster than one-at-a-time
   var writes = [];
@@ -977,7 +977,7 @@ function out(obj) {
             </div>
             <p style="font-size:11px;color:rgba(255,255,255,.35);margin-top:12px;line-height:1.6;">
               ⚠️ This updated script now supports the Facilitator tab score table (<code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">?all=1</code>) and the Daily Report save feature (<code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">doPost</code>). If you had an older version, replace it with this one and re-deploy.<br><br>
-              📋 <strong style="color:rgba(255,255,255,.55);">New sheet columns required for Daily Reports:</strong> Add these 6 column headers to your Participants sheet: <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day2Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day3Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day4Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day5Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day6Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day7Report</code> . Values should be <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">submitted</code> or <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">not-submitted</code>.
+              📋 <strong style="color:rgba(255,255,255,.55);">New sheet columns required for Daily Reports:</strong> Add these 8 column headers to your Participants sheet: <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day2Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day3Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day4Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day5Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day6Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day7Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day8Report</code> <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">day9Report</code>. Values should be <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">submitted</code> or <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">not-submitted</code>.
             <br><br>🏅 <strong style="color:rgba(255,255,255,.55);">Final score (80% exam + 20% daily reports):</strong> add the column <code style="background:rgba(79,195,247,.1);color:var(--accent);padding:1px 4px;border-radius:3px;">dailyReportScore</code> to the Participants tab and enter each participant's daily report score out of 20. The final score appears on the Participant tab once both the exam score and this score are entered. No Apps Script change is needed.</p>
           </div>
         </div>
@@ -1214,7 +1214,7 @@ function out(obj) {
         <div class="score-table-wrap">
           <div class="score-table-header">
             <div>
-              <h3>Daily Report Status — Day 2 to Day 7</h3>
+              <h3>Daily Report Status — Day 2 to Day 9</h3>
               <p>🟢 Submitted &nbsp;·&nbsp; 🔴 Not Submitted</p>
             </div>
             <div class="score-table-search">
@@ -2051,8 +2051,8 @@ function renderResult(p) {
   document.getElementById('resFPost').innerHTML = statusAndScore(p.facPost,  p.facPostScore,  null);
   document.getElementById('resExam').innerHTML  = statusAndScore(p.exam,     p.examScore,     p.examTotal);
 
-  // Render daily report badges (Day 2 – Day 7)
-  const DAYS = [2,3,4,5,6,7];
+  // Render daily report badges (Day 2 – Day 9)
+  const DAYS = [2,3,4,5,6,7,8,9];
   document.getElementById('resDailyReport').innerHTML = DAYS.map(d => {
     const key  = 'day' + d + 'Report';
     const val  = String(p[key] || '').trim().toLowerCase();
@@ -2232,7 +2232,7 @@ function updateFacStats(s) {
   document.getElementById('fstat-exam').textContent     = v(s.exam,     '—');
 }
 
-const REPORT_DAYS = [2,3,4,5,6,7];
+const REPORT_DAYS = [2,3,4,5,6,7,8,9];
 
 // ══ FINAL SCORE = 80% exam + 20% daily reports ══
 const EXAM_WEIGHT   = 80;
@@ -2345,7 +2345,7 @@ function renderScoreTable(participants) {
             <th>🏆 Exam</th>
             <th>📅 Daily /20</th>
             <th>🏅 Final /100</th>
-            <th colspan="${REPORT_DAYS.length}" style="text-align:center;background:rgba(30,95,168,.04);">📅 Daily Reports (D2–D7)</th>
+            <th colspan="${REPORT_DAYS.length}" style="text-align:center;background:rgba(30,95,168,.04);">📅 Daily Reports (D2–D9)</th>
           </tr>
           <tr style="border-bottom:2px solid var(--border);">
             <th colspan="10"></th>
@@ -2564,6 +2564,8 @@ async function saveReportToSheet() {
       day5Report:  days.day5  ? 'submitted' : 'not-submitted',
       day6Report:  days.day6  ? 'submitted' : 'not-submitted',
       day7Report:  days.day7  ? 'submitted' : 'not-submitted',
+      day8Report:  days.day8  ? 'submitted' : 'not-submitted',
+      day9Report:  days.day9  ? 'submitted' : 'not-submitted',
     };
   });
   if (payload.length === 0) { toast('No changes to save.'); return; }
@@ -2596,7 +2598,7 @@ async function saveReportToSheet() {
     }
   } catch(e) {
     // If POST fails (CORS), fall back to showing a manual instruction
-    toast('⚠️ Could not reach sheet. Update manually: see columns day2Report–day7Report.');
+    toast('⚠️ Could not reach sheet. Update manually: see columns day2Report–day9Report.');
     console.warn('saveReportToSheet error:', e.message);
   }
 }
